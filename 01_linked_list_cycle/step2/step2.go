@@ -1,5 +1,10 @@
 package main
 
+type ListNode struct {
+	Val  int
+	Next *ListNode
+}
+
 func hasCycle(head *ListNode) bool {
 	fast, slow := head, head
 
@@ -13,9 +18,4 @@ func hasCycle(head *ListNode) bool {
 	}
 
 	return false
-}
-
-type ListNode struct {
-	Val  int
-	Next *ListNode
 }
