@@ -1,5 +1,10 @@
 package main
 
+type ListNode struct {
+	Val int
+	Next *ListNode
+}
+
 func detectCycle(head *ListNode) *ListNode {
 	fast, slow := head, head
 
@@ -26,7 +31,3 @@ func findRootOfLoop(head *ListNode, collidedNode *ListNode) *ListNode {
 	return fromHead
 }
 
-type ListNode struct {
-	Val int
-	Next *ListNode
-}
