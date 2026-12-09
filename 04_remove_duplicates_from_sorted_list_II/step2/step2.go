@@ -21,14 +21,13 @@ func deleteDuplicates(head *ListNode) *ListNode {
 		} else {
 			for currentNode.Next != nil && currentNode.Val == currentNode.Next.Val {
 				currentNode = currentNode.Next
+				// 重複区間のskipの際もpreviousDistinctNode.Nextだけ更新することで、
+				// 出力LinkedListのtailが毎回更新され、最終的に終端のpointerが必ずnilになる。
+				// previousDistinctNode自体は、値が変わらない限り更新されない。
+				previousDistinctNode.Next = currentNode.Next
 			}
 		}
 		currentNode = currentNode.Next
-	}
-
-	// 元のLinkedListのノードをそのままtailにセットしているため、最後に明示的にnilにしないと終端にならない。
-	if (previousDistinctNode != nil) {
-		previousDistinctNode.Next = nil
 	}
 	return dummy.Next
 }
