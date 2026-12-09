@@ -9,7 +9,7 @@ type ListNode struct {
 
 func deleteDuplicates(head *ListNode) *ListNode {
 	distinctValueList := countNodeValue(head)
-	return linkDistinctNodes(distinctValueList)
+	return buildLinkedList(distinctValueList)
 }
 
 // LinkedListに出現する値の回数をカウントし、一度のみ出現した値の配列を返す。
@@ -35,8 +35,8 @@ func countNodeValue(head *ListNode) []int {
 	return distinctValues
 }
 
-// 出現回数が1だった値を使ってLinkedListを作る。
-func linkDistinctNodes(distinctValueList []int) *ListNode {
+// 渡された値の順番を保ったLinkedListを作る。
+func buildLinkedList(distinctValueList []int) *ListNode {
 	var head *ListNode = nil
 
 	// pointerをつなぐため、配列を逆からたどる。
