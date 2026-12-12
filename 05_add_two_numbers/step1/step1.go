@@ -19,10 +19,10 @@ func parseNumber(head *ListNode) int {
 	number := 0
 	digit := 0
 
-	current := head
-	for current != nil {
-		number += current.Val * (int(math.Pow(float64(10), float64(digit))))
-		current = current.Next
+	currentNode := head
+	for currentNode != nil {
+		number += currentNode.Val * (int(math.Pow(float64(10), float64(digit))))
+		currentNode = currentNode.Next
 		digit++
 	}
 
