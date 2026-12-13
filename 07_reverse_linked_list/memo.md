@@ -1,0 +1,3 @@
+## Step 1
+Stackを使う。まずLinkedListの値をStackにPushし、それをPopして取り出すことで逆順にできる。Pointerの扱いが面倒だったので、ValueだけをStackに入れて新しいListNodeインスタンスを作る方針にした。
+これはPushとPopそれぞれでループを回しており、iterativeな実装にあたる。  
