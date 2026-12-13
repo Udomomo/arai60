@@ -26,6 +26,12 @@ func (s *Stack) IsEmpty() bool {
 	return len(s.list) == 0
 }
 
+var parenMap = map[rune]rune {
+	')': '(',
+	']': '[',
+	'}': '{',
+}
+
 func isValid(s string) bool {
 	stack := Stack{}
 	for _, r := range(s) {
@@ -47,18 +53,10 @@ func isValid(s string) bool {
 
 // 閉じカッコが渡された場合、対となる開きカッコを返す。それ以外の場合はnilを返す。
 func parenCounterpart(r rune) *rune {
-	var counterpart rune
-
-	switch (r) {
-	case ')':
-		counterpart = '('
-	case '}':
-		counterpart = '{'
-	case ']':
-		counterpart = '['
-	default:
+	counterpart, ok := parenMap[r]
+	if (ok) {
+		return &counterpart
+	} else {
 		return nil
 	}
-
-	return &counterpart
 }
