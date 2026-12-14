@@ -16,14 +16,14 @@ func (s *Stack) Push(value int) {
 }
 
 func (s *Stack) Pop() int {
-	if (s.IsEmpty()) {
+	if s.IsEmpty() {
 		panic("Cannot pop element from empty stack")
 	}
 
 	size := len(s.list)
 
-	last := s.list[size - 1]
-	s.list = slices.Delete(s.list, size - 1, size)
+	last := s.list[size-1]
+	s.list = slices.Delete(s.list, size-1, size)
 	return last
 }
 
@@ -32,25 +32,25 @@ func (s *Stack) IsEmpty() bool {
 }
 
 func reverseList(head *ListNode) *ListNode {
-		stack := Stack{}
-    currentNode := head
-		for currentNode != nil {
-			stack.Push(currentNode.Val)
-			currentNode = currentNode.Next
-		}
+	stack := Stack{}
+	currentNode := head
+	for currentNode != nil {
+		stack.Push(currentNode.Val)
+		currentNode = currentNode.Next
+	}
 
-		dummyNode := ListNode {
-			Val: -5001,
-		}
-		reverseListTail := &dummyNode
+	dummyNode := ListNode{
+		Val: -5001,
+	}
+	reverseListTail := &dummyNode
 
-		for !stack.IsEmpty() {
-			node := ListNode {
-				Val: stack.Pop(),
-			}
-			reverseListTail.Next = &node
-			reverseListTail = &node
+	for !stack.IsEmpty() {
+		node := ListNode{
+			Val: stack.Pop(),
 		}
+		reverseListTail.Next = &node
+		reverseListTail = &node
+	}
 
-		return dummyNode.Next
+	return dummyNode.Next
 }
