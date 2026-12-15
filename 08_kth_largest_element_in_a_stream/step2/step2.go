@@ -13,13 +13,9 @@ func (heap MinHeap) Len() int {
 	return len(heap)
 }
 
+// MinHeapに要素を追加する。
 func (heap *MinHeap) Append(val int) {
 	*heap = append(*heap, val)
-}
-
-// MinHeapに要素を追加する。
-func (heap *MinHeap) addToMinHeap(val int) {
-	heap.Append(val)
 	h := *heap
 
 	index := h.Len() - 1
@@ -35,7 +31,7 @@ func (heap *MinHeap) addToMinHeap(val int) {
 }
 
 // MinHeapから最小値を除外し、構造を修正する。
-func (heap *MinHeap) extractMinFromMinHeap() {
+func (heap *MinHeap) ExtractMin() {
 	h := *heap
 
 	// 最小値の除外において、根を消そうとしてh = h[1:]としてしまうと、全要素のindexがずれてしまい木構造全体が崩壊しうる。
@@ -87,13 +83,13 @@ func Constructor(k int, nums []int) KthLargest {
 // 最小値を先頭に持つMinHeapを作り、そのMinHeapの大きさをk個以下に保つ。k+1個以上になったら最小値を除外したうえでHeapを直す。
 // これにより、MinHeapに含まれるのは常に大きい方からk個分の値となり、MinHeapのrootがk番目に大きい値となる。
 func (this *KthLargest) Add(val int) int {
-	this.nums.addToMinHeap(val)
+	this.nums.Append(val)
 
 	if len(this.nums) <= this.k {
 		return this.nums[0]
 	}
 
-	this.nums.extractMinFromMinHeap()
+	this.nums.ExtractMin()
 
 	return this.nums[0]
 }
