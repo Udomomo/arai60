@@ -6,13 +6,13 @@ type Element struct {
 }
 
 func topKFrequent(nums []int, k int) []int {
-	countMap := map[int]int{}
+	numToCount := map[int]int{}
 	for _, num := range nums {
-		countMap[num]++
+		numToCount[num]++
 	}
 
 	var elements []Element
-	for k, v := range countMap {
+	for k, v := range numToCount {
 		elements = append(elements, Element{k, v})
 	}
 
