@@ -1,6 +1,6 @@
 package main
 
-type Element struct {
+type NumFrequency struct {
 	Num   int
 	Count int
 }
@@ -11,9 +11,9 @@ func topKFrequent(nums []int, k int) []int {
 		numToCount[num]++
 	}
 
-	var elements []Element
+	var elements []NumFrequency
 	for k, v := range numToCount {
-		elements = append(elements, Element{k, v})
+		elements = append(elements, NumFrequency{k, v})
 	}
 
 	sortedElements := mergeSort(elements)
@@ -28,7 +28,7 @@ func topKFrequent(nums []int, k int) []int {
 	return results
 }
 
-func mergeSort(list []Element) []Element {
+func mergeSort(list []NumFrequency) []NumFrequency {
 	if len(list) <= 1 {
 		return list
 	}
@@ -39,7 +39,7 @@ func mergeSort(list []Element) []Element {
 
 	i, j := 0, 0
 
-	var merged []Element
+	var merged []NumFrequency
 	for i < len(left) && j < len(right) {
 		if left[i].Count >= right[j].Count {
 			merged = append(merged, left[i])

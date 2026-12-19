@@ -1,6 +1,6 @@
 package main
 
-type Element struct {
+type NumFrequency struct {
 	Num   int
 	Count int
 }
@@ -11,9 +11,9 @@ func topKFrequent(nums []int, k int) []int {
 		numToCount[num]++
 	}
 
-	var elements []Element
+	var elements []NumFrequency
 	for k, v := range numToCount {
-		elements = append(elements, Element{k, v})
+		elements = append(elements, NumFrequency{k, v})
 	}
 
 	heapSort(elements)
@@ -28,7 +28,7 @@ func topKFrequent(nums []int, k int) []int {
 	return results
 }
 
-func heapSort(list []Element) {
+func heapSort(list []NumFrequency) {
 	if len(list) == 0 {
 		return
 	}
@@ -47,7 +47,7 @@ func heapSort(list []Element) {
 	}
 }
 
-func siftDown(list []Element, index int, lastUnorderedIndex int) {
+func siftDown(list []NumFrequency, index int, lastUnorderedIndex int) {
 	rootIndex := index
 	for {
 		leftChildIndex := 2*rootIndex + 1
