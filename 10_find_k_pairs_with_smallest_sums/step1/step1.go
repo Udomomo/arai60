@@ -81,7 +81,7 @@ func (n Nums) compare(nums Nums) int {
 }
 
 func kSmallestPairs(nums1 []int, nums2 []int, k int) [][]int {
-	heap := Heap[Nums]{}
+	candidates := Heap[Nums]{}
 
 	// nums1を行・nums2を列とし、各行の先頭をHeapに投入する。
 	for i, num1 := range nums1 {
@@ -89,22 +89,22 @@ func kSmallestPairs(nums1 []int, nums2 []int, k int) [][]int {
 		if i >= k {
 			break
 		}
-		heap.Push(Nums{num1, nums2[0], i, 0})
+		candidates.Push(Nums{num1, nums2[0], i, 0})
 	}
 
-	var result [][]int
+	var kSmallests [][]int
 	count := 0
 
 	// Heapから合計値が最小のものを取得し、その行にある次の組み合わせをHeapに投入する。
-	for count < k && heap.Len() > 0 {
-		popped := heap.Pop()
-		result = append(result, []int{popped.num1, popped.num2})
+	for count < k && candidates.Len() > 0 {
+		popped := candidates.Pop()
+		kSmallests = append(kSmallests, []int{popped.num1, popped.num2})
 		count++
 
 		if popped.index2 < len(nums2)-1 {
-			heap.Push(Nums{popped.num1, nums2[popped.index2+1], popped.index1, popped.index2 + 1})
+			candidates.Push(Nums{popped.num1, nums2[popped.index2+1], popped.index1, popped.index2 + 1})
 		}
 	}
 
-	return result
+	return kSmallests
 }
