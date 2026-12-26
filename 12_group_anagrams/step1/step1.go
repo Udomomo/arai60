@@ -13,9 +13,9 @@ func groupAnagrams(strs []string) [][]string {
 		slices.Sort(runes)
 		sortedStr := string(runes)
 
-		groupMemberCount, ok := sortedStrToGroupIndex[sortedStr]
+		groupIndex, ok := sortedStrToGroupIndex[sortedStr]
 		if ok {
-			anagramGroups[groupMemberCount] = append(anagramGroups[groupMemberCount], str)
+			anagramGroups[groupIndex] = append(anagramGroups[groupIndex], str)
 		} else {
 			anagramGroups = append(anagramGroups, []string{str})
 			sortedStrToGroupIndex[sortedStr] = len(anagramGroups) - 1

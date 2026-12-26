@@ -14,9 +14,9 @@ func groupAnagrams(strs []string) [][]string {
 			lowerCaseCounts[index]++
 		}
 
-		groupMemberCount, ok := lowerCaseCountsToGroupIndex[lowerCaseCounts]
+		groupIndex, ok := lowerCaseCountsToGroupIndex[lowerCaseCounts]
 		if ok {
-			anagramGroups[groupMemberCount] = append(anagramGroups[groupMemberCount], str)
+			anagramGroups[groupIndex] = append(anagramGroups[groupIndex], str)
 		} else {
 			anagramGroups = append(anagramGroups, []string{str})
 			lowerCaseCountsToGroupIndex[lowerCaseCounts] = newAnagramGroupIndex
