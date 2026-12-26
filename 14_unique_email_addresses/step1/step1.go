@@ -21,9 +21,9 @@ func numUniqueEmails(emails []string) int {
 		}
 
 		if _, ok := localNameSet[trimmedLocal]; !ok {
+			localNameSet[trimmedLocal] = true
 			uniqueEmailCount++
 		}
-		localNameSet[trimmedLocal] = true
 	}
 
 	return uniqueEmailCount
