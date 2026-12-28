@@ -6,20 +6,20 @@ func intersection(nums1 []int, nums2 []int) []int {
 	slices.Sort(nums1)
 	slices.Sort(nums2)
 
-	nums1Pointer := 0
-	nums2Pointer := 0
+	nums1Index := 0
+	nums2Index := 0
 	intersection := []int{}
 
-	for nums1Pointer < len(nums1) && nums2Pointer < len(nums2) {
-		num1 := nums1[nums1Pointer]
-		num2 := nums2[nums2Pointer]
+	for nums1Index < len(nums1) && nums2Index < len(nums2) {
+		num1 := nums1[nums1Index]
+		num2 := nums2[nums2Index]
 
 		if num1 < num2 {
-			nums1Pointer++
+			nums1Index++
 			continue
 		}
 		if num1 > num2 {
-			nums2Pointer++
+			nums2Index++
 			continue
 		}
 
@@ -27,8 +27,8 @@ func intersection(nums1 []int, nums2 []int) []int {
 			intersection = append(intersection, num1)
 		}
 
-		nums1Pointer++
-		nums2Pointer++
+		nums1Index++
+		nums2Index++
 	}
 
 	return intersection
