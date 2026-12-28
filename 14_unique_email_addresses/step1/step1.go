@@ -3,7 +3,7 @@ package main
 import "strings"
 
 func numUniqueEmails(emails []string) int {
-	domainToLocalNameSet := map[string]map[string]bool{}
+	domainToLocalNames := map[string]map[string]bool{}
 	uniqueEmailCount := 0
 
 	for _, email := range emails {
@@ -12,10 +12,10 @@ func numUniqueEmails(emails []string) int {
 
 		trimmedLocal := strings.ReplaceAll(strings.SplitN(local, "+", 2)[0], ".", "")
 
-		localNameSet, ok := domainToLocalNameSet[domain]
+		localNameSet, ok := domainToLocalNames[domain]
 		if !ok {
 			newLocalNameSet := map[string]bool{trimmedLocal: true}
-			domainToLocalNameSet[domain] = newLocalNameSet
+			domainToLocalNames[domain] = newLocalNameSet
 			uniqueEmailCount++
 			continue
 		}
