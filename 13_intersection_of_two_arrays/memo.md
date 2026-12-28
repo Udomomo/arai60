@@ -6,6 +6,9 @@
 nums1の要素数をn、nums2の要素数mとし、N = n + mとすると、時間計算量はO(N)となる。  
 空間計算量は最初にmapを作った方の要素数に影響されるためO(n)。nとmの長さに偏りがある場合、短い方でmapを作った方がよい。  
 
+## Step 1-2
+レビューでいただいたやり方。最初に作るMapを、Setではなく「共通して出現するかどうか」のMapとして用いる方法。
+
 ## Step2
 ### ソート　 + Two Pointers
 2つの配列をソートし、それぞれでPointersを走らせる。https://github.com/gracefulm/coding-practice/pull/16
