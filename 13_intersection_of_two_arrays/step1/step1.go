@@ -11,12 +11,12 @@ func intersection(nums1 []int, nums2 []int) []int {
 		uniqueNums1[num1] = true
 	}
 
-	intersection := map[int]bool{}
+	commonNums := map[int]bool{}
 	for _, num2 := range nums2 {
 		if _, ok := uniqueNums1[num2]; ok {
-			intersection[num2] = true
+			commonNums[num2] = true
 		}
 	}
 
-	return slices.Collect(maps.Keys(intersection))
+	return slices.Collect(maps.Keys(commonNums))
 }
