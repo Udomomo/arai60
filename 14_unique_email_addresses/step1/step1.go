@@ -10,18 +10,19 @@ func numUniqueEmails(emails []string) int {
 		splitEmail := strings.Split(email, "@")
 		local, domain := splitEmail[0], splitEmail[1]
 
-		trimmedLocal := strings.ReplaceAll(strings.SplitN(local, "+", 2)[0], ".", "")
+		localBeforeAlias := strings.SplitN(local, "+", 2)[0]
+		canonicalizedLocal := strings.ReplaceAll(localBeforeAlias, ".", "")
 
 		localNameSet, ok := domainToLocalNames[domain]
 		if !ok {
-			newLocalNameSet := map[string]bool{trimmedLocal: true}
+			newLocalNameSet := map[string]bool{canonicalizedLocal: true}
 			domainToLocalNames[domain] = newLocalNameSet
 			uniqueEmailCount++
 			continue
 		}
 
-		if _, ok := localNameSet[trimmedLocal]; !ok {
-			localNameSet[trimmedLocal] = true
+		if _, ok := localNameSet[canonicalizedLocal]; !ok {
+			localNameSet[canonicalizedLocal] = true
 			uniqueEmailCount++
 		}
 	}
