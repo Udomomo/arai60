@@ -22,5 +22,9 @@ https://github.com/gracefulm/coding-practice/pull/17
 
 上のPRを見て思い出したが、昔のキャリアメールではRFC違反のメールアドレスを独自に発行していた時期がある。[特殊な形式のアドレス（RFC違反アドレス）のご利用について](https://www.docomo.ne.jp/service/docomo_mail/rfc_add/) これらのメールを使っている人は今でも存在しており、標準ライブラリを使ったとしても救えないが、そこまで対応しているシステムは少数と思われる。  
 
+### メールアドレスの集計方法について
+[レビューコメント](https://github.com/Udomomo/arai60/pull/17#discussion_r5059568247) をいただき、domainをキーとしたMapを作る必要は別にないと気づき、メールアドレスのSetを保持する方法で実装し直した。  
+Mapの長さを求める場合、 `slices.Collect(map.Keys(uniqueEmails))` としてしまうと、カウントのためだけに各要素を保持した配列ができてしまう。この場合は単純にforループを回してカウントする方がよい。  
+
 ## Step 3
 今回の問題ではローカル名の `+` 以降を区別する必要があるため、Step 1の方法を反復して実装。 `strings.Cut` を用いるようにした。
